@@ -172,7 +172,9 @@
 
     <div class="site-footer__bottom">
       <span>&copy; {{ 'now' | date: "%Y" }} Antared. {% if is_fr %}Tous droits r&eacute;serv&eacute;s.{% else %}All rights reserved.{% endif %}</span>
-      <span>{{ shop.address.country }} &middot; {{ cart.currency.iso_code }}</span>
+      {%- assign url_about = pages['our-story'].url -%}
+      {%- if url_about == blank -%}{%- assign url_about = '/pages/our-story' -%}{%- endif -%}
+      <span><a href="{{ url_about }}">{% if is_fr %}&Agrave; propos{% else %}About{% endif %}</a> &middot; {{ shop.address.country }} &middot; {{ cart.currency.iso_code }}</span>
     </div>
   </div>
 </footer>

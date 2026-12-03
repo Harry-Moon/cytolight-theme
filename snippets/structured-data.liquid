@@ -39,7 +39,14 @@
       {%- if social_profiles != blank %}
       "sameAs": [{{ social_profiles }}],
       {%- endif %}
-      "description": {{ shop.description | default: shop.name | strip_html | json }}
+      "description": {{ shop.description | default: shop.name | strip_html | json }},
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "contact@antared.care",
+        "availableLanguage": ["fr", "en"],
+        "url": {{ shop.url | append: pages.contact.url | json }}
+      }]
     },
     {
       "@type": "WebSite",
